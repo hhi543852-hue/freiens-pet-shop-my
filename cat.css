@@ -224,3 +224,102 @@ footer {
         height: 190px;
     }
 }
+
+
+/* TABLET VIEW */
+@media (max-width: 768px) {
+
+    .box {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 25px 15px;
+        gap: 15px;
+    }
+
+    .box1 {
+        padding: 25px 15px;
+    }
+
+    .things img {
+        height: 220px;
+    }
+}
+
+
+/* MOBILE VIEW */
+@media (max-width: 600px) {
+
+    .head-logo {
+        min-height: 65px;
+        padding: 10px 15px;
+    }
+
+    .head-logo h1 {
+        font-size: 23px;
+        gap: 8px;
+    }
+
+    .head-logo img {
+        width: 55px;
+        height: 50px;
+    }
+
+    .box {
+        grid-template-columns: 1fr;
+        padding: 20px 12px;
+        gap: 20px;
+    }
+
+    .box1 {
+        width: 100%;
+        max-width: 450px;
+        margin: 10px auto;
+        padding: 25px 15px;
+    }
+
+    .things img {
+        width: 100%;
+        height: 230px;
+        object-fit: contain;
+    }
+
+    .things h2 {
+        font-size: 24px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .price {
+        font-size: 19px;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+
+    .home-btn,
+    .order-btn {
+        font-size: 16px;
+        padding: 10px 18px;
+    }
+}
+
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .head-logo h1 {
+        font-size: 19px;
+    }
+
+    .things img {
+        height: 190px;
+    }
+
+    .home-btn,
+    .order-btn {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+}
