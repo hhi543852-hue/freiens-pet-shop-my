@@ -42,6 +42,20 @@ body {
     margin-bottom: 25px;
 }
 
+#forgotPassword {
+    display: inline-block;
+    margin: 10px 0 15px;
+    color: #168b45;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#forgotPassword:hover {
+    color: #064d2c;
+    text-decoration: underline;
+}
+
 .login-logo img {
     width: 100px;
     height: 100px;
