@@ -10,9 +10,12 @@
 
     <link rel="icon" href="logo.foot.perit.jpg">
     <link rel="stylesheet" href="start.css">
+
 </head>
 
-<body>
+<body style="visibility: hidden;">
+
+    <!-- HEADER -->
 
     <header class="head-logo">
         <div class="text">
@@ -26,13 +29,17 @@
         </div>
     </header>
 
+    <!-- MAIN CONTENT -->
+
     <main class="main-box">
 
         <section class="pet-box">
 
             <h2>Welcome to Friends Pet Shop</h2>
 
-            <img class="main-image" src="totals-2.jpg"
+            <img
+                class="main-image"
+                src="totals-2.jpg"
                 alt="Friends Pet Shop Animals">
 
             <ul class="pet-list">
@@ -49,7 +56,7 @@
                 <p>Cash on Delivery Available 💵</p>
             </div>
 
-            <button class="shop-button" onclick="goToShop()">
+            <button class="shop-button" id="visitShop">
                 Visit Shop Page
             </button>
 
@@ -57,17 +64,71 @@
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer class="footer">
         © 2026 Friends Pet Shop. All rights reserved.
     </footer>
 
-    <script>
-        function goToShop() {
+    <!-- FIREBASE LOGIN CHECK -->
+
+    <script type="module">
+
+        import { initializeApp } from
+            "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+        import {
+            getAuth,
+            onAuthStateChanged
+        } from
+            "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+
+        // FIREBASE CONFIG
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDpEBzgC47qC2qhH0yqaQJCWTStzQYRs5I",
+            authDomain: "friends-pet-shop.firebaseapp.com",
+            projectId: "friends-pet-shop",
+            storageBucket: "friends-pet-shop.firebasestorage.app",
+            messagingSenderId: "541074160968",
+            appId: "1:541074160968:web:52a272aba1d95d7022877d"
+        };
+
+
+        // INITIALIZE FIREBASE
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+
+        // CHECK LOGIN STATUS
+
+        onAuthStateChanged(auth, (user) => {
+
+            if (user) {
+
+                document.body.style.visibility = "visible";
+
+            } else {
+
+                window.location.replace("login.html");
+
+            }
+
+        });
+
+
+        // VISIT SHOP BUTTON
+
+        document.getElementById("visitShop").addEventListener("click", () => {
+
             window.location.href = "fish.html";
-        }
+
+        });
+
     </script>
 
 </body>
 
 </html>
-
