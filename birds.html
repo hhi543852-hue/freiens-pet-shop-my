@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,13 +6,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Love Birds | Friends Pet Shop</title>
+    <title>Birds | Friends Pet Shop</title>
 
     <link rel="stylesheet" href="bird.css">
     <link rel="icon" href="love-bird-8k.png">
 </head>
 
 <body>
+
+    <!-- HEADER -->
 
     <header class="head-logo">
         <div class="text">
@@ -22,10 +25,13 @@
         </div>
     </header>
 
+    <!-- BIRD PRODUCTS -->
+
     <main class="box">
 
-        <section class="box1">
+        <!-- LOVE BIRDS -->
 
+        <section class="box1">
             <div class="things">
 
                 <img src="love-bird-8k.png" alt="Love Birds">
@@ -42,11 +48,15 @@
                 <div class="buttons">
                     <button class="card" onclick="goToHome()">Home</button>
 
-                    <button class="order" onclick="goToOrder()">Order</button>
+                    <button class="order" onclick="goToOrder('Love Birds', 449)">
+                        Order
+                    </button>
                 </div>
 
             </div>
         </section>
+
+        <!-- COCKATIEL -->
 
         <section class="box1">
             <div class="things">
@@ -65,18 +75,22 @@
                 <div class="buttons">
                     <button class="card" onclick="goToHome()">Home</button>
 
-                    <button class="order" onclick="goToOrder()">Order</button>
+                    <button class="order" onclick="goToOrder('Cockatiel', 999)">
+                        Order
+                    </button>
                 </div>
 
             </div>
         </section>
 
+        <!-- PEACOCK PIGEON -->
+
         <section class="box1">
             <div class="things">
 
-                <img src="peacok.pigeon.jpg" alt="bigion ">
+                <img src="peacok.pigeon.jpg" alt="Peacock Pigeon">
 
-                <h2 class="bird-title">Peacok Pigion</h2>
+                <h2 class="bird-title">Peacock Pigeon</h2>
 
                 <ul>
                     <li>One Pair <span>₹2,499</span></li>
@@ -88,101 +102,40 @@
                 <div class="buttons">
                     <button class="card" onclick="goToHome()">Home</button>
 
-                    <button class="order" onclick="goToOrder()">Order</button>
+                    <button class="order" onclick="goToOrder('Peacock Pigeon', 2499)">
+                        Order
+                    </button>
                 </div>
 
             </div>
         </section>
-
-        <section class="box1">
-            <div class="things">
-
-                <img src="love-bird-8k.png" alt="Love Birds">
-
-                <h2 class="bird-title">Love Birds</h2>
-
-                <ul>
-                    <li>One Pair <span>₹449</span></li>
-                    <li>Male - Blue Color</li>
-                    <li>Female - Yellow Color</li>
-                    <li>Parents Size</li>
-                </ul>
-
-                <div class="buttons">
-                    <button class="card" onclick="goToHome()">Home</button>
-
-                    <button class="order" onclick="goToOrder()">Order</button>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="box1">
-            <div class="things">
-
-                <img src="love-bird-8k.png" alt="Love Birds">
-
-                <h2 class="bird-title">Love Birds</h2>
-
-                <ul>
-                    <li>One Pair <span>₹449</span></li>
-                    <li>Male - Blue Color</li>
-                    <li>Female - Yellow Color</li>
-                    <li>Parents Size</li>
-                </ul>
-
-                <div class="buttons">
-                    <button class="card" onclick="goToHome()">Home</button>
-
-                    <button class="order" onclick="goToOrder()">Order</button>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="box1">
-            <div class="things">
-
-                <img src="love-bird-8k.png" alt="Love Birds">
-
-                <h2 class="bird-title">Love Birds</h2>
-
-                <ul>
-                    <li>One Pair <span>₹449</span></li>
-                    <li>Male - Blue Color</li>
-                    <li>Female - Yellow Color</li>
-                    <li>Parents Size</li>
-                </ul>
-
-                <div class="buttons">
-                    <button class="card" onclick="goToHome()">Home</button>
-
-                    <button class="order" onclick="goToOrder()">Order</button>
-                </div>
-
-            </div>
-        </section>
-
 
     </main>
 
-    <footer class="footer">
+    <!-- FOOTER -->
 
+    <footer class="footer">
         © 2026 Friends Pet Shop. All rights reserved.
     </footer>
 
+    <!-- JAVASCRIPT -->
+
     <script>
+
         function goToHome() {
             window.location.href = "fish.html";
         }
 
-        function goToOrder() {
+        function goToOrder(product, price) {
+
             window.location.href =
-                "order.html?product=Love%20Birds&price=49";
+                "order.html?product=" +
+                encodeURIComponent(product) +
+                "&price=" + price;
+
         }
 
     </script>
 
 </body>
-
 </html>
