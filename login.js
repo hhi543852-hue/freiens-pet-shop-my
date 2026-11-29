@@ -5,6 +5,7 @@ import {
     getAuth,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
+    sendPasswordResetEmail,
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -33,6 +34,7 @@ const authButton = document.getElementById("authButton");
 const switchMode = document.getElementById("switchMode");
 const formTitle = document.getElementById("formTitle");
 const message = document.getElementById("message");
+const forgotPassword = document.getElementById("forgotPassword");
 
 // LOGIN / SIGNUP MODE
 
@@ -57,6 +59,8 @@ switchMode.addEventListener("click", (event) => {
     message.textContent = "";
     passwordInput.value = "";
 
+    forgotPassword.style.display = isSignup ? "none" : "inline";
+
     if (isSignup) {
 
         formTitle.textContent = "Create Account";
@@ -74,6 +78,63 @@ switchMode.addEventListener("click", (event) => {
 
         document.querySelector(".switch-text").firstChild.textContent =
             "Don't have an account? ";
+    }
+});
+
+// FORGOT PASSWORD
+
+forgotPassword.addEventListener("click", async (event) => {
+
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+
+    message.textContent = "";
+
+    if (!email) {
+        message.style.color = "red";
+        message.textContent = "Please Enter Your Email Address!";
+        emailInput.focus();
+        return;
+    }
+
+    forgotPassword.style.pointerEvents = "none";
+    forgotPassword.textContent = "Sending...";
+
+    try {
+
+        await sendPasswordResetEmail(auth, email);
+
+        message.style.color = "green";
+        message.textContent =
+            "Password Reset Link Sent! Check Your Email.";
+
+    } catch (error) {
+
+        message.style.color = "red";
+
+        switch (error.code) {
+
+            case "auth/invalid-email":
+                message.textContent = "Enter a Valid Email Address!";
+                break;
+
+            case "auth/user-not-found":
+                message.textContent = "Email Account Not Found!";
+                break;
+
+            case "auth/too-many-requests":
+                message.textContent = "Too Many Attempts. Try Again Later!";
+                break;
+
+            default:
+                message.textContent = "Unable to Send Reset Link!";
+        }
+
+    } finally {
+
+        forgotPassword.style.pointerEvents = "auto";
+        forgotPassword.textContent = "Forgot Password?";
     }
 });
 
