@@ -28,18 +28,51 @@
 
             <form id="authForm">
 
+                <!-- EMAIL OR USERNAME -->
+
                 <div class="input-group">
-                    <label>Email Address</label>
-                    <input type="email" id="email"
-                        placeholder="Enter your email" required>
+                    <label id="emailLabel">Email or Username</label>
+                    <input
+                        type="text"
+                        id="email"
+                        placeholder="Enter Email or Username"
+                        required>
                 </div>
+
+                <!-- NEW USERNAME -->
+
+                <div class="input-group" id="usernameGroup" style="display: none;">
+                    <label>New Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Create Username">
+                </div>
+
+                <!-- PASSWORD -->
 
                 <div class="input-group">
                     <label>Password</label>
-                    <input type="password" id="password"
-                        placeholder="Enter your password"
-                        minlength="6" required>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter Password"
+                        minlength="6"
+                        required>
                 </div>
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-group" id="confirmPasswordGroup" style="display: none;">
+                    <label>Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm Password"
+                        minlength="6">
+                </div>
+
+                <!-- FORGOT PASSWORD -->
 
                 <a href="#" id="forgotPassword">
                     Forgot Password?
